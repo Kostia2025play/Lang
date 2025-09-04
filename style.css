@@ -1,0 +1,111 @@
+body {
+    background: #1e1e1e;
+    color: white;
+    font-family: monospace;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 5px;
+    background: #2b2b2b;
+}
+
+.top-bar button {
+    flex: 1 1 auto;
+    min-width: 60px;
+}
+
+.editor-container {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: row;
+    height: 50%; /* редактор занимает половину экрана */
+    overflow: hidden;
+}
+
+.editor {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.line-numbers {
+    background: #2b2b2b;
+    color: #888;
+    padding: 5px;
+    text-align: right;
+    user-select: none;
+    white-space: pre;
+    line-height: 1.4em;
+    overflow: hidden;
+}
+
+textarea {
+    flex: 1;
+    background: #1e1e1e;
+    color: white;
+    border: none;
+    padding: 5px;
+    resize: none;
+    outline: none;
+    font-family: monospace;
+    font-size: 14px;
+    line-height: 1.4em;
+    overflow: auto;
+}
+
+button {
+    background: #333;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #444;
+}
+
+.console {
+    flex: 1;
+    background: #111;
+    padding: 10px;
+    overflow-y: auto;
+    border-top: 2px solid #444;
+    font-size: 14px;
+    line-height: 1.4em;
+    height: 50%; /* консоль занимает вторую половину экрана */
+    display: flex;
+    flex-direction: column-reverse; /* новые сообщения сверху */
+}
+
+/* цвет консоли */
+.console .error {
+    color: red;
+}
+
+.console .log {
+    color: white;
+}
+
+/* Адаптив для маленьких экранов */
+@media (max-width: 768px) {
+    .editor-container {
+        flex-direction: column;
+        height: auto;
+    }
+    .editor, .console {
+        height: 50vh;
+    }
+    .line-numbers {
+        text-align: left;
+        padding-left: 2px;
+    }
+}
